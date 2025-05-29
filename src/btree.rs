@@ -41,7 +41,7 @@ where
     ///
     /// let bimap = BiBTreeMap::<char, i32>::new();
     /// ```
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {
             left2right: BTreeMap::new(),
             right2left: BTreeMap::new(),
