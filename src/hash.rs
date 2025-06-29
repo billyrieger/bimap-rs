@@ -23,11 +23,7 @@ pub struct BiHashMap<L, R, LS = hash_map::RandomState, RS = hash_map::RandomStat
     right2left: HashMap<Ref<R>, Ref<L>, RS>,
 }
 
-impl<L, R> BiHashMap<L, R, hash_map::RandomState, hash_map::RandomState>
-where
-    L: Eq + Hash,
-    R: Eq + Hash,
-{
+impl<L, R> BiHashMap<L, R, hash_map::RandomState, hash_map::RandomState> {
     /// Creates an empty `BiHashMap`.
     ///
     /// # Examples
@@ -62,11 +58,7 @@ where
     }
 }
 
-impl<L, R, LS, RS> BiHashMap<L, R, LS, RS>
-where
-    L: Eq + Hash,
-    R: Eq + Hash,
-{
+impl<L, R, LS, RS> BiHashMap<L, R, LS, RS> {
     /// Returns the number of left-right pairs in the bimap.
     ///
     /// # Examples
@@ -215,8 +207,6 @@ where
 
 impl<L, R, LS, RS> BiHashMap<L, R, LS, RS>
 where
-    L: Eq + Hash,
-    R: Eq + Hash,
     LS: BuildHasher,
     RS: BuildHasher,
 {
@@ -266,7 +256,15 @@ where
             right2left: HashMap::with_capacity_and_hasher(capacity, hash_builder_right),
         }
     }
+}
 
+impl<L, R, LS, RS> BiHashMap<L, R, LS, RS>
+where
+    L: Eq + Hash,
+    R: Eq + Hash,
+    LS: BuildHasher,
+    RS: BuildHasher,
+{
     /// Reserves capacity for at least `additional` more elements to be inserted
     /// in the `BiHashMap`. The collection may reserve more space to avoid
     /// frequent reallocations.
@@ -699,10 +697,8 @@ where
 
 impl<L, R, LS, RS> Default for BiHashMap<L, R, LS, RS>
 where
-    L: Eq + Hash,
-    R: Eq + Hash,
-    LS: BuildHasher + Default,
-    RS: BuildHasher + Default,
+    LS: Default,
+    RS: Default,
 {
     fn default() -> BiHashMap<L, R, LS, RS> {
         BiHashMap {
