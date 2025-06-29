@@ -27,11 +27,7 @@ pub struct BiBTreeMap<L, R> {
     right2left: BTreeMap<Ref<R>, Ref<L>>,
 }
 
-impl<L, R> BiBTreeMap<L, R>
-where
-    L: Ord,
-    R: Ord,
-{
+impl<L, R> BiBTreeMap<L, R> {
     /// Creates an empty `BiBTreeMap`.
     ///
     /// # Examples
@@ -177,7 +173,13 @@ where
             inner: self.right2left.iter(),
         }
     }
+}
 
+impl<L, R> BiBTreeMap<L, R>
+where
+    L: Ord,
+    R: Ord,
+{
     /// Returns a reference to the right value corresponding to the given left
     /// value.
     ///
@@ -610,11 +612,7 @@ where
     }
 }
 
-impl<L, R> Default for BiBTreeMap<L, R>
-where
-    L: Ord,
-    R: Ord,
-{
+impl<L, R> Default for BiBTreeMap<L, R> {
     fn default() -> BiBTreeMap<L, R> {
         BiBTreeMap {
             left2right: BTreeMap::default(),
