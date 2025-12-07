@@ -274,10 +274,10 @@ mod tests {
 
     #[test]
     fn did_overwrite() {
-        assert_eq!(Overwritten::<char, i32>::Neither.did_overwrite(), false);
-        assert_eq!(Overwritten::Left('a', 1).did_overwrite(), true);
-        assert_eq!(Overwritten::Right('a', 1).did_overwrite(), true);
-        assert_eq!(Overwritten::Pair('a', 1).did_overwrite(), true);
-        assert_eq!(Overwritten::Both(('a', 1), ('b', 2)).did_overwrite(), true);
+        assert!(!Overwritten::<char, i32>::Neither.did_overwrite());
+        assert!(Overwritten::Left('a', 1).did_overwrite());
+        assert!(Overwritten::Right('a', 1).did_overwrite());
+        assert!(Overwritten::Pair('a', 1).did_overwrite());
+        assert!(Overwritten::Both(('a', 1), ('b', 2)).did_overwrite());
     }
 }

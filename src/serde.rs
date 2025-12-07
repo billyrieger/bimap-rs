@@ -212,7 +212,7 @@ where
 {
     fn deserialize<D: Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
         de.deserialize_map(BiHashMapVisitor::<L, R, LS, RS> {
-            marker: PhantomData::default(),
+            marker: PhantomData,
         })
     }
 }
@@ -260,7 +260,7 @@ where
 {
     fn deserialize<D: Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
         de.deserialize_map(BiBTreeMapVisitor {
-            marker: PhantomData::default(),
+            marker: PhantomData,
         })
     }
 }

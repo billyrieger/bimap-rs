@@ -713,7 +713,7 @@ where
     R: Ord,
 {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        self.left2right.partial_cmp(&other.left2right)
+        Some(self.cmp(other))
     }
 }
 
